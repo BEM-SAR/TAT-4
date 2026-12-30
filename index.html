@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAT (Teachers Assist Teachers) Programme — Subscription Form</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF for direct client-side PDF download -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1D2D50',
+              light: '#293F6E',
+              dark: '#14203A'
+            },
+            coral: {
+              DEFAULT: '#F26E5B',
+              hover: '#E15A47',
+              light: '#FCE8E5'
+            },
+            gold: {
+              DEFAULT: '#F9C74F',
+              hover: '#F2B830',
+              light: '#FEF6DF'
+            },
+            cream: '#FFF9F0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFF9F0;
+      color: #1D2D50;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .hero-pattern {
+      background-color: #1D2D50;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(242, 110, 91, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(249, 199, 79, 0.25) 0%, transparent 45%);
+    }
+
+    .service-card:has(input:checked),
+    .offer-card:has(input:checked) {
+      border-color: #F26E5B;
+      background-color: #FCE8E5;
+      box-shadow: 0 4px 12px -2px rgba(242, 110, 91, 0.18);
+    }
+
+    .contact-pill:has(input:checked),
+    .payment-pill:has(input:checked) {
+      background-color: #1D2D50;
+      color: #FFFFFF;
+      border-color: #1D2D50;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1D2D50 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #summaryModal {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #summaryCard {
+        box-shadow: none !important;
+        border: 2px solid #1D2D50 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      #formContainer {
+        display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold selection:text-navy">
+
+  <!-- Main Page Wrapper -->
+  <div id="formContainer" class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- Header Banner -->
+    <header class="hero-pattern rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden mb-5">
+      <div class="relative z-10 flex flex-col gap-3">
+        <div class="inline-flex items-center gap-2 self-start bg-gold/20 border border-gold/40 text-gold px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+          </svg>
+          Busy Teacher Support
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          TAT (<span class="text-gold">Teachers Assist Teachers</span>) Programme
+        </h1>
+        <p class="text-base sm:text-lg font-medium text-cream/90 flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-coral"></span>
+          Subscription Form
+        </p>
+        <p class="text-sm text-white/80 max-w-xl leading-relaxed">
+          If you are a very busy teacher and have no time left even for yourself, don’t wait—submit your details below and let us handle your worksheets, quizzes, exams, and syllabus support.
+        </p>
+      </div>
+    </header>
+
+    <!-- Contact Bar -->
+    <section aria-label="Contact Information" class="bg-gold/25 border-2 border-gold rounded-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <a href="tel:0919917646" class="inline-flex items-center gap-2.5 text-navy font-bold text-sm sm:text-base hover:text-coral transition-colors">
+        <span class="w-9 h-9 rounded-xl bg-navy text-gold flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+        </span>
+        <span>091 9 91 76 46</span>
+      </a>
+      <a href="mailto:lynlangscenter@gmail.com" class="inline-flex items-center gap-2.5 text-navy font-bold text-sm sm:text-base hover:text-coral transition-colors break-all">
+        <span class="w-9 h-9 rounded-xl bg-coral text-white flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </span>
+        <span>lynlangscenter@gmail.com</span>
+      </a>
+    </section>
+
+    <!-- Subscription Form Card -->
+    <main class="bg-white rounded-3xl shadow-lg border border-navy/10 p-5 sm:p-8">
+      <form id="tatForm" novalidate class="space-y-7">
+
+        <!-- Section 1: Teacher Details -->
+        <div>
+          <h2 class="text-lg font-bold text-navy flex items-center gap-2 mb-4 pb-2 border-b border-navy/10">
+            <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">1</span>
+            Teacher Details
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="fullName" class="block text-sm font-semibold text-navy mb-1.5">
+                Full Name <span class="text-coral" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                required
+                placeholder="e.g., Sarah Ben Ali"
+                class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-4 py-3 text-sm sm:text-base text-navy placeholder:text-navy/40 focus:outline-none focus:border-coral focus:bg-white transition-all"
+              />
+              <p id="err-fullName" class="hidden mt-1.5 text-xs font-medium text-coral">Please enter your full name.</p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="schoolName" class="block text-sm font-semibold text-navy mb-1.5">
+                School / Institution Name
+              </label>
+              <input
+                type="text"
+                id="schoolName"
+                name="schoolName"
+                placeholder="e.g., Al-Noor International School"
+                class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-4 py-3 text-sm sm:text-base text-navy placeholder:text-navy/40 focus:outline-none focus:border-coral focus:bg-white transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-navy mb-1.5">
+                Phone / WhatsApp Number <span class="text-coral" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                inputmode="tel"
+                placeholder="e.g., 091 234 5678"
+                class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-4 py-3 text-sm sm:text-base text-navy placeholder:text-navy/40 focus:outline-none focus:border-coral focus:bg-white transition-all"
+              />
+              <p id="err-phone" class="hidden mt-1.5 text-xs font-medium text-coral">Please enter a valid phone or WhatsApp number (at least 7 digits).</p>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-semibold text-navy mb-1.5">
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="e.g., teacher@example.com"
+                class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-4 py-3 text-sm sm:text-base text-navy placeholder:text-navy/40 focus:outline-none focus:border-coral focus:bg-white transition-all"
+              />
+              <p id="err-email" class="hidden mt-1.5 text-xs font-medium text-coral">Please enter a valid email address.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Teaching Details & English Gregorian Date Picker -->
+        <div>
+          <h2 class="text-lg font-bold text-navy flex items-center gap-2 mb-4 pb-2 border-b border-navy/10">
+            <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">2</span>
+            Teaching Details
+          </h2>
+
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label for="subjects" class="block text-sm font-semibold text-navy mb-1.5">
+                Subject(s) &amp; Grade Level(s) Taught
+              </label>
+              <input
+                type="text"
+                id="subjects"
+                name="subjects"
+                placeholder="e.g., English, Maths, Grades 1–6"
+                class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-4 py-3 text-sm sm:text-base text-navy placeholder:text-navy/40 focus:outline-none focus:border-coral focus:bg-white transition-all"
+              />
+            </div>
+
+            <!-- Custom English Gregorian Date Picker (0-9 digits & English month names) -->
+            <div>
+              <span class="block text-sm font-semibold text-navy mb-1.5">
+                Preferred Start Date <span class="text-xs font-normal text-navy/60">(Gregorian, 0–9 digits)</span>
+              </span>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label for="startDay" class="sr-only">Day</label>
+                  <select
+                    id="startDay"
+                    name="startDay"
+                    class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-3 py-3 text-sm sm:text-base font-medium text-navy focus:outline-none focus:border-coral focus:bg-white transition-all"
+                  ></select>
+                </div>
+                <div>
+                  <label for="startMonth" class="sr-only">Month</label>
+                  <select
+                    id="startMonth"
+                    name="startMonth"
+                    class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-3 py-3 text-sm sm:text-base font-medium text-navy focus:outline-none focus:border-coral focus:bg-white transition-all"
+                  ></select>
+                </div>
+                <div>
+                  <label for="startYear" class="sr-only">Year</label>
+                  <select
+                    id="startYear"
+                    name="startYear"
+                    class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-3 py-3 text-sm sm:text-base font-medium text-navy focus:outline-none focus:border-coral focus:bg-white transition-all"
+                  ></select>
+                </div>
+              </div>
+              <p class="mt-1.5 text-xs text-navy/60">Selected date: <span id="datePreview" class="font-semibold text-navy"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Subscription Offers & Cost -->
+        <div>
+          <h2 class="text-lg font-bold text-navy flex items-center gap-2 mb-1.5 pb-2 border-b border-navy/10">
+            <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">3</span>
+            Subscription Offers &amp; Cost
+          </h2>
+          <p class="text-xs sm:text-sm text-navy/70 mb-4">Select the offer(s) you need. Your estimated total updates automatically in LYD.</p>
+
+          <div class="space-y-5" role="group" aria-label="Subscription Offers">
+            <!-- Quizzes -->
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-coral mb-2">Quizzes (Per Quiz)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 1–6 Quiz</span>
+                    <input type="checkbox" name="offers" data-price="15" value="Grades 1–6 Quiz — 15 LYD / quiz" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-coral">15 LYD <span class="text-xs font-semibold text-navy/60">/ quiz</span></span>
+                </label>
+
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 7–9 Quiz</span>
+                    <input type="checkbox" name="offers" data-price="20" value="Grades 7–9 Quiz — 20 LYD / quiz" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-coral">20 LYD <span class="text-xs font-semibold text-navy/60">/ quiz</span></span>
+                </label>
+
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 10–12 Quiz</span>
+                    <input type="checkbox" name="offers" data-price="25" value="Grades 10–12 Quiz — 25 LYD / quiz" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-coral">25 LYD <span class="text-xs font-semibold text-navy/60">/ quiz</span></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Exams -->
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-coral mb-2">Exams (10–30 MCQ)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 1–6 Exam</span>
+                    <input type="checkbox" name="offers" data-price="25" value="Grades 1–6 Exam (10–30 MCQ) — 25 LYD" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-coral">25 LYD</span>
+                </label>
+
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 7–9 Exam</span>
+                    <input type="checkbox" name="offers" data-price="30" value="Grades 7–9 Exam (10–30 MCQ) — 30 LYD" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-coral">30 LYD</span>
+                </label>
+
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 10–12 Exam</span>
+                    <input type="checkbox" name="offers" data-price="35" value="Grades 10–12 Exam (10–30 MCQ) — 35 LYD" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-coral">35 LYD</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Term Subscription -->
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-coral mb-2">Term Subscription (3 Quizzes + 1 Term Exam)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-gold-light/60 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 1–6 Term</span>
+                    <input type="checkbox" name="offers" data-price="60" value="Term Subscription: Grades 1–6 (3 Quizzes + 1 Term Exam) — 60 LYD" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-navy">60 LYD</span>
+                </label>
+
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-gold-light/60 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 7–9 Term</span>
+                    <input type="checkbox" name="offers" data-price="85" value="Term Subscription: Grades 7–9 (3 Quizzes + 1 Term Exam) — 85 LYD" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-navy">85 LYD</span>
+                </label>
+
+                <label class="offer-card flex flex-col gap-1 p-3.5 rounded-2xl border-2 border-navy/15 bg-gold-light/60 cursor-pointer transition-all hover:border-coral/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-navy">Grades 10–12 Term</span>
+                    <input type="checkbox" name="offers" data-price="100" value="Term Subscription: Grades 10–12 (3 Quizzes + 1 Term Exam) — 100 LYD" class="w-4 h-4 accent-[#F26E5B]" />
+                  </div>
+                  <span class="text-base font-extrabold text-navy">100 LYD</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Live Total Bar -->
+            <div class="flex items-center justify-between rounded-2xl bg-navy text-white px-5 py-3.5">
+              <span class="text-sm font-semibold text-white/85">Estimated Total</span>
+              <span id="liveTotal" class="text-xl font-extrabold text-gold">0 LYD</span>
+            </div>
+          </div>
+          <p id="err-offers" class="hidden mt-2 text-xs font-medium text-coral">Please select at least one subscription offer.</p>
+        </div>
+
+        <!-- Section 4: Mode of Payment -->
+        <div>
+          <h2 class="text-lg font-bold text-navy flex items-center gap-2 mb-3 pb-2 border-b border-navy/10">
+            <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">4</span>
+            Mode of Payment
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Mode of Payment">
+            <label class="payment-pill flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-navy/15 bg-cream/30 text-navy font-semibold text-sm cursor-pointer transition-all hover:border-navy/40">
+              <input type="radio" name="paymentMode" value="1. Cash" checked class="sr-only" />
+              <span>1. Cash</span>
+            </label>
+            <label class="payment-pill flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-navy/15 bg-cream/30 text-navy font-semibold text-sm cursor-pointer transition-all hover:border-navy/40">
+              <input type="radio" name="paymentMode" value="2. Mobile Phone Credit" class="sr-only" />
+              <span>2. Mobile Phone Credit</span>
+            </label>
+            <label class="payment-pill flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-navy/15 bg-cream/30 text-navy font-semibold text-sm cursor-pointer transition-all hover:border-navy/40">
+              <input type="radio" name="paymentMode" value="3. Bank Transfer" class="sr-only" />
+              <span>3. Bank Transfer</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Section 5: Additional Services & Notes -->
+        <div class="space-y-4">
+          <h2 class="text-lg font-bold text-navy flex items-center gap-2 pb-2 border-b border-navy/10">
+            <span class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-extrabold flex items-center justify-center">5</span>
+            Additional Assistance &amp; Notes
+          </h2>
+
+          <div class="space-y-2.5" role="group" aria-label="Additional Services">
+            <label class="service-card flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+              <input type="checkbox" name="services" value="Prepare your worksheets" class="mt-0.5 w-5 h-5 rounded accent-[#F26E5B]" />
+              <span class="text-sm sm:text-base font-semibold text-navy leading-snug">Prepare your worksheets</span>
+            </label>
+            <label class="service-card flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+              <input type="checkbox" name="services" value="Make your class Quiz ready, edited, and even printed" class="mt-0.5 w-5 h-5 rounded accent-[#F26E5B]" />
+              <span class="text-sm sm:text-base font-semibold text-navy leading-snug">Make your class Quiz ready, edited, and even printed</span>
+            </label>
+            <label class="service-card flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-navy/15 bg-cream/30 cursor-pointer transition-all hover:border-coral/60">
+              <input type="checkbox" name="services" value="Address more concerns with your syllabus" class="mt-0.5 w-5 h-5 rounded accent-[#F26E5B]" />
+              <span class="text-sm sm:text-base font-semibold text-navy leading-snug">Address more concerns with your syllabus</span>
+            </label>
+          </div>
+
+          <div>
+            <label for="notes" class="block text-sm font-semibold text-navy mb-1.5">
+              Specific Requests / Notes
+            </label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="3"
+              placeholder="Tell us about deadlines, number of quizzes/copies, grade levels, or any special formatting preferences..."
+              class="w-full rounded-xl border-2 border-navy/15 bg-cream/40 px-4 py-3 text-sm sm:text-base text-navy placeholder:text-navy/40 focus:outline-none focus:border-coral focus:bg-white transition-all resize-y"
+            ></textarea>
+          </div>
+
+          <div>
+            <span class="block text-sm font-semibold text-navy mb-2">Preferred Contact Method</span>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="contact-pill flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-navy/15 bg-cream/30 text-navy font-semibold text-xs sm:text-sm cursor-pointer transition-all hover:border-navy/40">
+                <input type="radio" name="contactMethod" value="WhatsApp" checked class="sr-only" />
+                <span>WhatsApp</span>
+              </label>
+              <label class="contact-pill flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-navy/15 bg-cream/30 text-navy font-semibold text-xs sm:text-sm cursor-pointer transition-all hover:border-navy/40">
+                <input type="radio" name="contactMethod" value="Phone Call" class="sr-only" />
+                <span>Phone Call</span>
+              </label>
+              <label class="contact-pill flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-navy/15 bg-cream/30 text-navy font-semibold text-xs sm:text-sm cursor-pointer transition-all hover:border-navy/40">
+                <input type="radio" name="contactMethod" value="Email" class="sr-only" />
+                <span>Email</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Error Banner -->
+        <div id="formErrorBanner" class="hidden rounded-xl bg-coral-light border border-coral/40 p-3.5 text-sm font-medium text-coral">
+          Please check the highlighted fields above before submitting.
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="w-full py-4 px-6 rounded-2xl bg-coral hover:bg-coral-hover active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg shadow-coral/30 transition-all flex items-center justify-center gap-2.5"
+          >
+            <span>Submit &amp; Download PDF</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-navy/60 mt-6 pb-4">
+      TAT (Teachers Assist Teachers) Programme &bull; 091 9 91 76 46 &bull; lynlangscenter@gmail.com
+    </footer>
+  </div>
+
+  <!-- Summary Modal -->
+  <div
+    id="summaryModal"
+    class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="summaryTitle"
+  >
+    <div id="summaryCard" class="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto border-2 border-gold">
+
+      <div class="hero-pattern text-white p-5 sm:p-6 flex items-start justify-between gap-4 rounded-t-[22px]">
+        <div>
+          <span class="inline-block bg-gold text-navy text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">
+            PDF Downloaded
+          </span>
+          <h2 id="summaryTitle" class="text-xl sm:text-2xl font-extrabold leading-tight">
+            TAT Subscription Summary
+          </h2>
+          <p class="text-xs sm:text-sm text-white/80 mt-1">
+            Your PDF has been downloaded. You can also send your summary below.
+          </p>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="no-print w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition-colors"
+          aria-label="Close summary"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="print-only-header hidden px-6 pt-4 text-xs font-semibold text-navy/80 border-b border-navy/10 pb-2">
+        Contact: 091 9 91 76 46 &bull; lynlangscenter@gmail.com
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div id="summaryDetails" class="bg-cream rounded-2xl border border-navy/10 p-4 sm:p-5 space-y-3 text-sm"></div>
+
+        <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            id="btnWhatsApp"
+            type="button"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            Send via WhatsApp
+          </button>
+
+          <button
+            id="btnEmail"
+            type="button"
+            class="w-full py-3.5 px-4 rounded-xl bg-coral hover:bg-coral-hover text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            Send via Email
+          </button>
+
+          <button
+            id="btnDownloadPdfAgain"
+            type="button"
+            class="w-full py-3.5 px-4 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            Download PDF Again
+          </button>
+
+          <button
+            id="btnCopy"
+            type="button"
+            class="w-full py-3.5 px-4 rounded-xl bg-gold hover:bg-gold-hover text-navy font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            Copy Application
+          </button>
+        </div>
+
+        <button
+          id="btnEdit"
+          type="button"
+          class="no-print w-full py-2.5 text-sm font-semibold text-navy/70 hover:text-navy underline underline-offset-4 transition-colors"
+        >
+          Edit Form Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-navy text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+  >
+    <span id="toastMsg">PDF downloaded!</span>
+  </div>
+
+  <script>
+    (function () {
+      const MONTHS_EN = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+
+      const form = document.getElementById('tatForm');
+      const fullNameInput = document.getElementById('fullName');
+      const schoolInput = document.getElementById('schoolName');
+      const phoneInput = document.getElementById('phone');
+      const emailInput = document.getElementById('email');
+      const subjectsInput = document.getElementById('subjects');
+      const startDaySelect = document.getElementById('startDay');
+      const startMonthSelect = document.getElementById('startMonth');
+      const startYearSelect = document.getElementById('startYear');
+      const datePreview = document.getElementById('datePreview');
+      const notesInput = document.getElementById('notes');
+      const liveTotalEl = document.getElementById('liveTotal');
+      const formErrorBanner = document.getElementById('formErrorBanner');
+
+      const summaryModal = document.getElementById('summaryModal');
+      const summaryDetails = document.getElementById('summaryDetails');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const btnEdit = document.getElementById('btnEdit');
+
+      const btnWhatsApp = document.getElementById('btnWhatsApp');
+      const btnEmail = document.getElementById('btnEmail');
+      const btnDownloadPdfAgain = document.getElementById('btnDownloadPdfAgain');
+      const btnCopy = document.getElementById('btnCopy');
+
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+
+      let currentFormattedText = '';
+      let currentSubmissionData = null;
+      let toastTimer = null;
+
+      function initDatePickers() {
+        const now = new Date();
+        const currentYear = now.getFullYear();
+
+        startYearSelect.innerHTML = '';
+        for (let y = currentYear; y <= currentYear + 4; y++) {
+          const opt = document.createElement('option');
+          opt.value = String(y);
+          opt.textContent = String(y);
+          startYearSelect.appendChild(opt);
+        }
+
+        startMonthSelect.innerHTML = '';
+        MONTHS_EN.forEach((m, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx + 1).padStart(2, '0');
+          opt.textContent = m;
+          startMonthSelect.appendChild(opt);
+        });
+
+        startYearSelect.value = String(currentYear);
+        startMonthSelect.value = String(now.getMonth() + 1).padStart(2, '0');
+        populateDays(now.getDate());
+        updateDatePreview();
+      }
+
+      function populateDays(preferredDay) {
+        const year = Number(startYearSelect.value);
+        const month = Number(startMonthSelect.value);
+        const maxDays = new Date(year, month, 0).getDate();
+        const currentSelection = preferredDay || Number(startDaySelect.value) || 1;
+
+        startDaySelect.innerHTML = '';
+        for (let d = 1; d <= maxDays; d++) {
+          const opt = document.createElement('option');
+          opt.value = String(d).padStart(2, '0');
+          opt.textContent = String(d).padStart(2, '0');
+          startDaySelect.appendChild(opt);
+        }
+        startDaySelect.value = String(Math.min(currentSelection, maxDays)).padStart(2, '0');
+      }
+
+      function getFormattedStartDate() {
+        const day = startDaySelect.value;
+        const monthName = MONTHS_EN[Number(startMonthSelect.value) - 1] || '';
+        const year = startYearSelect.value;
+        return `${day} ${monthName} ${year}`;
+      }
+
+      function updateDatePreview() {
+        datePreview.textContent = getFormattedStartDate();
+      }
+
+      startMonthSelect.addEventListener('change', () => {
+        populateDays();
+        updateDatePreview();
+      });
+      startYearSelect.addEventListener('change', () => {
+        populateDays();
+        updateDatePreview();
+      });
+      startDaySelect.addEventListener('change', updateDatePreview);
+
+      initDatePickers();
+
+      function getSelectedOffers() {
+        return Array.from(document.querySelectorAll('input[name="offers"]:checked')).map(cb => ({
+          label: cb.value,
+          price: Number(cb.dataset.price || 0)
+        }));
+      }
+
+      function updateLiveTotal() {
+        const total = getSelectedOffers().reduce((sum, item) => sum + item.price, 0);
+        liveTotalEl.textContent = `${total} LYD`;
+        return total;
+      }
+
+      document.querySelectorAll('input[name="offers"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          updateLiveTotal();
+          validateOffers();
+        });
+      });
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3000);
+      }
+
+      function setFieldError(inputEl, errEl, isError) {
+        if (isError) {
+          errEl.classList.remove('hidden');
+          if (inputEl) {
+            inputEl.classList.add('border-coral', 'bg-coral-light/40');
+            inputEl.classList.remove('border-navy/15');
+          }
+        } else {
+          errEl.classList.add('hidden');
+          if (inputEl) {
+            inputEl.classList.remove('border-coral', 'bg-coral-light/40');
+            inputEl.classList.add('border-navy/15');
+          }
+        }
+      }
+
+      function validateFullName() {
+        const invalid = fullNameInput.value.trim().length < 2;
+        setFieldError(fullNameInput, document.getElementById('err-fullName'), invalid);
+        return !invalid;
+      }
+
+      function validatePhone() {
+        const digits = phoneInput.value.replace(/\D/g, '');
+        const invalid = digits.length < 7;
+        setFieldError(phoneInput, document.getElementById('err-phone'), invalid);
+        return !invalid;
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        if (!val) {
+          setFieldError(emailInput, document.getElementById('err-email'), false);
+          return true;
+        }
+        const invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        setFieldError(emailInput, document.getElementById('err-email'), invalid);
+        return !invalid;
+      }
+
+      function validateOffers() {
+        const invalid = getSelectedOffers().length === 0;
+        setFieldError(null, document.getElementById('err-offers'), invalid);
+        return !invalid;
+      }
+
+      fullNameInput.addEventListener('input', validateFullName);
+      phoneInput.addEventListener('input', validatePhone);
+      emailInput.addEventListener('input', validateEmail);
+
+      function getSelectedServices() {
+        return Array.from(document.querySelectorAll('input[name="services"]:checked')).map(cb => cb.value);
+      }
+
+      function sanitizeAscii(str) {
+        return String(str || '').replace(/–|—/g, '-');
+      }
+
+      function buildPlainText(data) {
+        const lines = [
+          'TAT (Teachers Assist Teachers) Programme',
+          'Subscription Form Application',
+          '----------------------------------------',
+          `Full Name: ${data.fullName}`,
+          `School / Institution: ${data.schoolName || 'Not specified'}`,
+          `Phone / WhatsApp: ${data.phone}`,
+          `Email Address: ${data.email || 'Not specified'}`,
+          `Subject(s) & Grade(s): ${data.subjects || 'Not specified'}`,
+          `Preferred Start Date: ${data.startDateFormatted}`,
+          `Mode of Payment: ${data.paymentMode}`,
+          `Preferred Contact Method: ${data.contactMethod}`,
+          '',
+          'Selected Subscription Offers:',
+          ...data.offers.map(o => `• ${o.label}`),
+          `Estimated Total: ${data.totalCost} LYD`,
+          ''
+        ];
+        if (data.services.length > 0) {
+          lines.push('Additional Assistance Needed:');
+          data.services.forEach(s => lines.push(`• ${s}`));
+          lines.push('');
+        }
+        lines.push(`Specific Requests / Notes: ${data.notes || 'None'}`);
+        lines.push('----------------------------------------');
+        lines.push('Contact: 091 9 91 76 46 | lynlangscenter@gmail.com');
+        return lines.join('\n');
+      }
+
+      function downloadPdf(data) {
+        const jspdfLib = window.jspdf && window.jspdf.jsPDF;
+        if (!jspdfLib) {
+          window.print();
+          return;
+        }
+
+        const doc = new jspdfLib({ unit: 'pt', format: 'a4' });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        let y = 48;
+
+        // Header banner
+        doc.setFillColor(29, 45, 80);
+        doc.rect(36, 36, pageWidth - 72, 76, 'F');
+        doc.setFillColor(242, 110, 91);
+        doc.rect(36, 108, pageWidth - 72, 4, 'F');
+
+        doc.setTextColor(249, 199, 79);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text('TAT (TEACHERS ASSIST TEACHERS) PROGRAMME', 52, 60);
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(18);
+        doc.text('Subscription Application & Receipt', 52, 86);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.text('Tel/WhatsApp: 091 9 91 76 46   |   Email: lynlangscenter@gmail.com', 52, 103);
+
+        y = 136;
+
+        const drawField = (label, value) => {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(29, 45, 80);
+          doc.text(`${label}:`, 42, y);
+
+          doc.setFont('helvetica', 'normal');
+          const lines = doc.splitTextToSize(sanitizeAscii(value || 'Not specified'), pageWidth - 205);
+          doc.text(lines, 190, y);
+          y += Math.max(18, lines.length * 14 + 4);
+        };
+
+        drawField('Full Name', data.fullName);
+        drawField('School / Institution', data.schoolName || 'Not specified');
+        drawField('Phone / WhatsApp', data.phone);
+        drawField('Email Address', data.email || 'Not specified');
+        drawField('Subject(s) & Grade(s)', data.subjects || 'Not specified');
+        drawField('Preferred Start Date', data.startDateFormatted);
+        drawField('Mode of Payment', data.paymentMode);
+        drawField('Preferred Contact', data.contactMethod);
+
+        y += 6;
+        doc.setDrawColor(29, 45, 80);
+        doc.line(42, y, pageWidth - 42, y);
+        y += 18;
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(242, 110, 91);
+        doc.text('Selected Subscription Offers', 42, y);
+        y += 16;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(29, 45, 80);
+        data.offers.forEach(offer => {
+          const lines = doc.splitTextToSize(`- ${sanitizeAscii(offer.label)}`, pageWidth - 96);
+          doc.text(lines, 52, y);
+          y += lines.length * 14 + 4;
+        });
+
+        y += 4;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text(`Estimated Total: ${data.totalCost} LYD`, 42, y);
+        y += 22;
+
+        if (data.services.length > 0) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(29, 45, 80);
+          doc.text('Additional Assistance Needed', 42, y);
+          y += 16;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          data.services.forEach(service => {
+            const lines = doc.splitTextToSize(`- ${sanitizeAscii(service)}`, pageWidth - 96);
+            doc.text(lines, 52, y);
+            y += lines.length * 14 + 4;
+          });
+          y += 4;
+        }
+
+        drawField('Specific Notes', data.notes || 'None');
+
+        const safeName = sanitizeAscii(data.fullName)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'teacher';
+        doc.save(`TAT-Subscription-${safeName}.pdf`);
+        showToast('PDF downloaded automatically!');
+      }
+
+      function addSummaryRow(parent, label, value) {
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 border-b border-navy/10 pb-2 last:border-b-0 last:pb-0';
+
+        const keyEl = document.createElement('span');
+        keyEl.className = 'text-xs font-bold uppercase tracking-wide text-navy/60 shrink-0';
+        keyEl.textContent = label;
+
+        const valEl = document.createElement('span');
+        valEl.className = 'font-semibold text-navy sm:text-right break-words';
+        valEl.textContent = value;
+
+        row.appendChild(keyEl);
+        row.appendChild(valEl);
+        parent.appendChild(row);
+      }
+
+      function addSummaryList(parent, label, items) {
+        const row = document.createElement('div');
+        row.className = 'border-b border-navy/10 pb-2.5';
+
+        const lbl = document.createElement('span');
+        lbl.className = 'block text-xs font-bold uppercase tracking-wide text-navy/60 mb-1.5';
+        lbl.textContent = label;
+        row.appendChild(lbl);
+
+        const ul = document.createElement('ul');
+        ul.className = 'space-y-1';
+        items.forEach(text => {
+          const li = document.createElement('li');
+          li.className = 'font-semibold text-navy';
+          li.textContent = `• ${text}`;
+          ul.appendChild(li);
+        });
+        row.appendChild(ul);
+        parent.appendChild(row);
+      }
+
+      function openSummaryModal(data) {
+        summaryDetails.innerHTML = '';
+
+        addSummaryRow(summaryDetails, 'Full Name', data.fullName);
+        addSummaryRow(summaryDetails, 'School / Institution', data.schoolName || 'Not specified');
+        addSummaryRow(summaryDetails, 'Phone / WhatsApp', data.phone);
+        addSummaryRow(summaryDetails, 'Email Address', data.email || 'Not specified');
+        addSummaryRow(summaryDetails, 'Subject(s) & Grade(s)', data.subjects || 'Not specified');
+        addSummaryRow(summaryDetails, 'Preferred Start Date', data.startDateFormatted);
+        addSummaryList(summaryDetails, 'Selected Offers', data.offers.map(o => o.label));
+        addSummaryRow(summaryDetails, 'Estimated Total', `${data.totalCost} LYD`);
+        addSummaryRow(summaryDetails, 'Mode of Payment', data.paymentMode);
+        addSummaryRow(summaryDetails, 'Preferred Contact', data.contactMethod);
+
+        if (data.services.length > 0) {
+          addSummaryList(summaryDetails, 'Additional Assistance', data.services);
+        }
+        addSummaryRow(summaryDetails, 'Notes', data.notes || 'None');
+
+        summaryModal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        summaryModal.classList.add('hidden');
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      btnEdit.addEventListener('click', closeModal);
+      summaryModal.addEventListener('click', (e) => {
+        if (e.target === summaryModal) closeModal();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const vName = validateFullName();
+        const vPhone = validatePhone();
+        const vEmail = validateEmail();
+        const vOffers = validateOffers();
+
+        if (!vName || !vPhone || !vEmail || !vOffers) {
+          formErrorBanner.classList.remove('hidden');
+          formErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        formErrorBanner.classList.add('hidden');
+
+        const offers = getSelectedOffers();
+        const data = {
+          fullName: fullNameInput.value.trim(),
+          schoolName: schoolInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          email: emailInput.value.trim(),
+          subjects: subjectsInput.value.trim(),
+          startDateFormatted: getFormattedStartDate(),
+          offers,
+          totalCost: offers.reduce((sum, item) => sum + item.price, 0),
+          paymentMode: document.querySelector('input[name="paymentMode"]:checked')?.value || '1. Cash',
+          contactMethod: document.querySelector('input[name="contactMethod"]:checked')?.value || 'WhatsApp',
+          services: getSelectedServices(),
+          notes: notesInput.value.trim()
+        };
+
+        currentSubmissionData = data;
+        currentFormattedText = buildPlainText(data);
+
+        downloadPdf(data);
+        openSummaryModal(data);
+      });
+
+      btnDownloadPdfAgain.addEventListener('click', () => {
+        if (currentSubmissionData) {
+          downloadPdf(currentSubmissionData);
+        }
+      });
+
+      btnWhatsApp.addEventListener('click', () => {
+        const url = `https://wa.me/218919917646?text=${encodeURIComponent(currentFormattedText)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      btnEmail.addEventListener('click', () => {
+        const subject = encodeURIComponent('TAT Programme Subscription Application');
+        const body = encodeURIComponent(currentFormattedText);
+        window.location.href = `mailto:lynlangscenter@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      btnCopy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(currentFormattedText);
+          showToast('Application copied to clipboard!');
+        } catch (err) {
+          showToast('Select and copy manually if blocked.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
